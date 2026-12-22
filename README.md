@@ -2,15 +2,26 @@
 
 Android/Termux USB OTG maintenance utility for supported Canon IJ printers.
 
-## Fresh Termux installation (no packages or setup yet)
+## Fresh Termux installation — easiest method
 
-### Option A — Install from the downloaded ZIP (works before GitHub publishing)
+This method is designed for a new Termux installation with no packages installed yet.
 
-1. Install **Termux** from a trusted source such as F-Droid or the official Termux GitHub releases. Avoid mixing Termux and its add-ons from different sources.
+1. Install **Termux** from F-Droid or the official Termux GitHub releases. Do not mix Termux and its add-ons from different sources.
 2. Install the **Termux:API Android app** from the same source/signing family as Termux.
-3. Open Termux and allow it to finish its first startup.
-4. Download this repository ZIP to your phone's `Download` folder.
-5. In Termux, run these commands one at a time:
+3. Open Termux and wait for its first startup to finish.
+4. Copy and paste this complete command into Termux:
+
+```bash
+pkg update -y && pkg upgrade -y && pkg install -y curl && curl -fsSL https://raw.githubusercontent.com/aig66201-arch/canon-ij-printer/main/bootstrap.sh | bash
+```
+
+The online installer will update Termux, install download tools, download the latest files from this GitHub repository, and run the project installer. The project installer then installs Python, Termux:API command-line support, and the other required utilities. It places the app in `~/canon-g1010` and creates the `mprint` command.
+
+If the command stops, check your internet connection and run it again. Keep Termux open during installation.
+
+## Manual ZIP installation
+
+If you prefer not to use the online installer, download the repository ZIP from GitHub and extract it. Then run the included `install.sh` from the extracted project folder:
 
 ```bash
 termux-setup-storage
@@ -18,24 +29,12 @@ pkg update -y
 pkg upgrade -y
 pkg install -y unzip
 mkdir -p ~/canon-setup
-unzip -o /sdcard/Download/canon-ij-maintenance-repository.zip -d ~/canon-setup
-cd ~/canon-setup/canon-ij-maintenance
+unzip -o /sdcard/Download/canon-ij-printer-main.zip -d ~/canon-setup
+cd ~/canon-setup/canon-ij-printer-main
 bash install.sh
 ```
 
-If your downloaded ZIP has a different filename, replace the filename in the `unzip` command with its exact name.
-
-The installer will update Termux, install Python and Termux:API command-line support plus required utilities, copy the application files into `~/canon-g1010`, and create the `mprint` command.
-
-### Option B — One-command online installation (after GitHub is configured)
-
-The repository owner must first replace the repository URL with the real public GitHub repository. Then run the configured command:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/OWNER/REPOSITORY/main/bootstrap.sh | bash
-```
-
-Do not run the placeholder URL as-is. Replace `OWNER/REPOSITORY` with the actual public GitHub path.
+If GitHub gives the ZIP a different filename or extracted folder name, adjust those two paths to match the downloaded file.
 
 ## Run
 
