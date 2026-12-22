@@ -19,6 +19,23 @@ The online installer will update Termux, install download tools, download the la
 
 If the command stops, check your internet connection and run it again. Keep Termux open during installation.
 
+## Completely uninstall this project
+
+If you want to remove the Canon IJ Maintenance Tool from Termux, run this command inside Termux:
+
+```bash
+if [ -z "${PREFIX:-}" ] || [ "$PREFIX" != "/data/data/com.termux/files/usr" ]; then
+  echo "Please run this command inside the Termux app."
+else
+  rm -rf "$HOME/canon-g1010" "$PREFIX/tmp/canon-ij-maintenance-setup"
+  rm -f "$PREFIX/bin/mprint"
+  hash -r 2>/dev/null || true
+  echo "Canon IJ Maintenance Tool files and the mprint command have been removed."
+fi
+```
+
+This removes the project's installed files, launcher command, and online-installer temporary files. It does **not** uninstall shared Termux packages such as Python, curl, unzip, or Termux:API, because they may have been installed before this project or may be used by other apps/scripts. It also does not remove the separate Android **Termux:API app**. Do not delete Termux's entire home or prefix folders; that would erase unrelated data. The installer's `pkg upgrade` changes to existing packages cannot be automatically rolled back.
+
 ## Manual ZIP installation
 
 If you prefer not to use the online installer, download the repository ZIP from GitHub and extract it. Then run the included `install.sh` from the extracted project folder:
